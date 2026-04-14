@@ -130,3 +130,6 @@ dmypy.json
 
 # MuJoCo's default log file
 MUJOCO_LOG.TXT
+
+# 编辑器/系统生成的重复副本文件名（勿提交）
+* copy*.xml

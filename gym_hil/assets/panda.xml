@@ -12,37 +12,15 @@
         </default>
         <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4"/>
       </default>
-      <default class="2f85">
-        <mesh scale="0.001 0.001 0.001"/>
-        <general biastype="affine"/>
-        <site type="sphere" rgba="0.9 0.9 0.9 1" size="0.005" group="4"/>
+      <default class="changingtek">
+        <default class="changingtek/visual">
+          <geom group="2" type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="changingtek/collision">
+          <geom group="3" type="mesh" condim="6" contype="0" conaffinity="1" priority="1"
+           solimp="0.95 0.99 0.001" solref="0.004 1" friction="5 5 5"/>
+        </default>
         <joint axis="1 0 0"/>
-        <default class="driver">
-          <joint range="0 0.8" armature="0.005" damping="0.1" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1"/>
-        </default>
-        <default class="follower">
-          <joint range="-0.872664 0.872664" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1"/>
-        </default>
-        <default class="spring_link">
-          <joint range="-0.29670597283 0.8" stiffness="0.05" springref="2.62" damping="0.00125"/>
-        </default>
-        <default class="coupler">
-          <joint range="-1.57 0" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1"/>
-        </default>
-        <default class="2f85/visual">
-          <geom type="mesh" contype="0" conaffinity="0" group="2"/>
-        </default>
-        <default class="2f85/collision">
-          <geom type="mesh" group="3"/>
-          <default class="pad_box1">
-            <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="0.7"
-              solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1"/>
-          </default>
-          <default class="pad_box2">
-            <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="0.6"
-              solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1"/>
-          </default>
-        </default>
       </default>
     </default>
 
@@ -56,6 +34,9 @@
       <material name="silicone" rgba="0.1882 0.1882 0.1882 1"/>
       <material name="gray" rgba="0.4627 0.4627 0.4627 1"/>
       <material name="black" rgba="0.149 0.149 0.149 1"/>
+      <material name="black_metal" specular="0.5" shininess="0.49" rgba="0.010000 0.010000 0.010000 1.000000"/>
+      <material name="black_rubber" specular="0.5" shininess="0.09" rgba="0.050000 0.050000 0.050000 1.000000"/>
+      <material name="silver" specular="0.5" shininess="0.49" rgba="0.800000 0.800000 0.800000 1.000000"/>
 
       <mesh name="link0_c" file="franka_emika_panda/meshes/link0.stl"/>
       <mesh name="link1_c" file="franka_emika_panda/meshes/link1.stl"/>
@@ -116,14 +97,35 @@
       <mesh file="franka_emika_panda/meshes/link7_5.obj"/>
       <mesh file="franka_emika_panda/meshes/link7_6.obj"/>
       <mesh file="franka_emika_panda/meshes/link7_7.obj"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/base_mount.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/base.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/driver.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/coupler.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/follower.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/pad.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/silicone_pad.stl"/>
-      <mesh class="2f85" file="robotiq_2f85/meshes/spring_link.stl"/>
+      <!-- ChangingTek AG2F90-C gripper meshes -->
+      <mesh name="gripper_base_0" file="changingtek/AG2F90-C/gripper_base/gripper_base_0.obj"/>
+      <mesh name="gripper_base_1" file="changingtek/AG2F90-C/gripper_base/gripper_base_1.obj"/>
+      <mesh name="gripper_base_2" file="changingtek/AG2F90-C/gripper_base/gripper_base_2.obj"/>
+      <mesh name="gripper_base_collision_0" file="changingtek/AG2F90-C/gripper_base/gripper_base_collision_0.obj"/>
+      <mesh name="gripper_base_collision_1" file="changingtek/AG2F90-C/gripper_base/gripper_base_collision_1.obj"/>
+      <mesh name="gripper_base_collision_2" file="changingtek/AG2F90-C/gripper_base/gripper_base_collision_2.obj"/>
+      <mesh name="link_1" file="changingtek/AG2F90-C/link_1/link_1.obj"/>
+      <mesh name="link_1_collision_0" file="changingtek/AG2F90-C/link_1/link_1_collision_0.obj"/>
+      <mesh name="link_1_collision_1" file="changingtek/AG2F90-C/link_1/link_1_collision_1.obj"/>
+      <mesh name="link_1_collision_2" file="changingtek/AG2F90-C/link_1/link_1_collision_2.obj"/>
+      <mesh name="link_2_0" file="changingtek/AG2F90-C/link_2/link_2_0.obj"/>
+      <mesh name="link_2_1" file="changingtek/AG2F90-C/link_2/link_2_1.obj"/>
+      <mesh name="link_2_collision_0" file="changingtek/AG2F90-C/link_2/link_2_collision_0.obj"/>
+      <mesh name="link_2_collision_1" file="changingtek/AG2F90-C/link_2/link_2_collision_1.obj"/>
+      <mesh name="link_2_collision_2" file="changingtek/AG2F90-C/link_2/link_2_collision_2.obj"/>
+      <mesh name="in_link" file="changingtek/AG2F90-C/in_link/in_link.obj"/>
+      <mesh name="in_link_collision_0" file="changingtek/AG2F90-C/in_link/in_link_collision_0.obj"/>
+      <mesh name="in_link_collision_1" file="changingtek/AG2F90-C/in_link/in_link_collision_1.obj"/>
+      <mesh name="in_link_collision_2" file="changingtek/AG2F90-C/in_link/in_link_collision_2.obj"/>
+      <mesh name="up_link_0" file="changingtek/AG2F90-C/up_link/up_link_0.obj"/>
+      <mesh name="up_link_1" file="changingtek/AG2F90-C/up_link/up_link_1.obj"/>
+      <mesh name="up_link_collision_0" file="changingtek/AG2F90-C/up_link/up_link_collision_0.obj"/>
+      <mesh name="up_link_collision_1" file="changingtek/AG2F90-C/up_link/up_link_collision_1.obj"/>
+      <mesh name="up_link_collision_2" file="changingtek/AG2F90-C/up_link/up_link_collision_2.obj"/>
+      <mesh name="pad_link" file="changingtek/AG2F90-C/pad_link/pad_link.obj"/>
+      <mesh name="pad_link_collision_0" file="changingtek/AG2F90-C/pad_link/pad_link_collision_0.obj"/>
+      <mesh name="pad_link_collision_1" file="changingtek/AG2F90-C/pad_link/pad_link_collision_1.obj"/>
+      <mesh name="pad_link_collision_2" file="changingtek/AG2F90-C/pad_link/pad_link_collision_2.obj"/>
     </asset>
 
     <worldbody>
@@ -226,95 +228,131 @@
                       <geom mesh="link7_c" class="panda/collision"/>
                       <body name="attachment" pos="0 0 0.107" quat="0.3826834 0 0 0.9238795">
                         <camera name="handcam_depth" pos="-0.05 0 0" fovy="62" quat="0 1 -1 0"/>
-                        <camera name="handcam_rgb" pos="-0.05 0.015 0" fovy="42.5" quat="0 1 -1 0"/>
+                        <!-- <camera name="handcam_rgb" pos="-0.05 0.015 0" fovy="42.5" quat="0 1 -1 0"/> -->
+                        <camera name="handcam_rgb" pos="-0.07 0.015 -0.08" fovy="45" euler="0 2.8 -1.5708"/>
                         <site name="attachment_site" quat="0 0 0 1"/>
-                        <body name="base_mount" quat="-1 0 0 1" childclass="2f85">
-                          <geom class="2f85/visual" mesh="base_mount" material="black"/>
-                          <geom class="2f85/collision" mesh="base_mount"/>
-                          <body name="base" pos="0 0 0.0038" quat="1 0 0 -1">
-                            <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0"
-                              diaginertia="0.000260285 0.000225381 0.000152708"/>
-                            <geom class="2f85/visual" mesh="base" material="black"/>
-                            <geom class="2f85/collision" mesh="base"/>
-                            <site name="pinch" pos="0 0 0.145"/>
-                            <body name="right_driver" pos="0 0.0306011 0.054904">
-                              <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314"
-                                quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07"/>
-                              <joint name="right_driver_joint" class="driver"/>
-                              <geom class="2f85/visual" mesh="driver" material="gray"/>
-                              <geom class="2f85/collision" mesh="driver"/>
-                              <body name="right_coupler" pos="0 0.0315 -0.0041">
-                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175"
-                                  quat="0.705636 -0.0455904 0.0455904 0.705636"
-                                  diaginertia="4.16206e-06 3.52216e-06 8.88131e-07"/>
-                                <joint name="right_coupler_joint" class="coupler"/>
-                                <geom class="2f85/visual" mesh="coupler" material="black"/>
-                                <geom class="2f85/collision" mesh="coupler"/>
+                        <body name="gripper_base" childclass="changingtek" quat="0 0 0 -1">
+                          <geom type="mesh" mesh="gripper_base_0" material="white" class="changingtek/visual"/>
+                          <geom type="mesh" mesh="gripper_base_1" material="silver" class="changingtek/visual"/>
+                          <geom type="mesh" mesh="gripper_base_2" material="black_metal" class="changingtek/visual"/>
+                          <geom type="mesh" class="changingtek/collision" mesh="gripper_base_collision_0"/>
+                          <geom type="mesh" class="changingtek/collision" mesh="gripper_base_collision_1"/>
+                          <geom type="mesh" class="changingtek/collision" mesh="gripper_base_collision_2"/>
+                          <site name="pinch" pos="0 0 0.19"/>
+                          <body name="eef" pos="0 0 0.19">
+                            <site name="grip_site" size="0.01 0.01 0.01" rgba="1 0 0 0.5" type="sphere" class="changingtek/visual"/>
+                          </body>
+                          <body name="left_1_link" pos="0 -0.030141 0.090147" quat="0.7071054825112363 0.7071080798594735 0.0 0.0">
+                            <inertial pos="-1.28088127539536E-18 0.0252734640095115 -0.00214040614650292" quat="1.0 0.0 0.0 0.0"
+                              mass="0.0129014357535444"
+                              diaginertia="3.35976482443235e-06 1.65185846940368e-07 3.25394125032869e-06"/>
+                            <joint name="gripper_joint" type="hinge" range="0 1" axis="1 0 0"/>
+                            <geom type="mesh" mesh="link_1" material="black_metal" class="changingtek/visual"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_0"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_1"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_2"/>
+                            <body name="left_in_link" pos="0 0.023914 -0.0020253" quat="1.0 0.0 0.0 0.0">
+                              <inertial pos="-1.75682286192042E-11 -0.0108820145632286 -0.00405362317350415" quat="1.0 0.0 0.0 0.0"
+                                mass="0.0134557296415635"
+                                diaginertia="1.43307384392376e-06 3.88838933230828e-07 1.33747540965672e-06"/>
+                              <joint name="left_in_Joint" type="hinge" range="0 1" axis="-1 0 0"/>
+                              <geom type="mesh" mesh="in_link" material="black_metal" class="changingtek/visual"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_0"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_1"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_2"/>
+                            </body>
+                            <body name="left_up_link" pos="0 0.054804 -0.0046413" quat="1.0 0.0 0.0 0.0">
+                              <inertial pos="8.69802213948566E-11 0.0124078988097444 -0.0072525614743534" quat="1.0 0.0 0.0 0.0"
+                                mass="0.014692561982481"
+                                diaginertia="2.35283034039115e-06 5.8942945477579e-07 2.07228020361883e-06"/>
+                              <joint name="left_up_Joint" type="hinge" range="0 1" axis="-1 0 0"/>
+                              <geom type="mesh" mesh="up_link_0" material="silver" class="changingtek/visual"/>
+                              <geom type="mesh" mesh="up_link_1" material="black_metal" class="changingtek/visual"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_0"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_1"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_2"/>
+                              <body name="left_Pad_link" pos="0 0.04125 -0.02425" quat="1.0 0.0 0.0 0.0">
+                                <inertial pos="-3.83777509579761E-08 0.00303135276101582 0.0028336970357949" quat="1.0 0.0 0.0 0.0"
+                                  mass="0.0183171479595721"
+                                  diaginertia="2.35683098270332e-06 9.08136064346118e-07 3.18448591439082e-06"/>
+                                <!-- <geom type="mesh" mesh="pad_link" material="black_rubber" class="changingtek/visual"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_0"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_1"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_2"/> -->
+                                <geom type="mesh" mesh="pad_link" material="black_rubber" class="changingtek/visual"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_0" friction="4.0 0.5 0.5"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_1" friction="4.0 0.5 0.5"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_2" friction="4.0 0.5 0.5"/>
+
                               </body>
                             </body>
-                            <body name="right_spring_link" pos="0 0.0132 0.0609">
-                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658"
-                                quat="0.663403 -0.244737 0.244737 0.663403"
-                                diaginertia="8.96853e-06 6.71733e-06 2.63931e-06"/>
-                              <joint name="right_spring_link_joint" class="spring_link"/>
-                              <geom class="2f85/visual" mesh="spring_link" material="black"/>
-                              <geom class="2f85/collision" mesh="spring_link"/>
-                              <body name="right_follower" pos="0 0.055 0.0375">
-                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0"
-                                  diaginertia="2.67415e-06 2.4559e-06 6.02031e-07"/>
-                                <joint name="right_follower_joint" class="follower"/>
-                                <geom class="2f85/visual" mesh="follower" material="black"/>
-                                <geom class="2f85/collision" mesh="follower"/>
-                                <body name="right_pad" pos="0 -0.0189 0.01352">
-                                  <geom class="pad_box1" name="right_pad1"/>
-                                  <geom class="pad_box2" name="right_pad2"/>
-                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107"
-                                    diaginertia="4.73958e-07 3.64583e-07 1.23958e-07"/>
-                                  <geom class="2f85/visual" mesh="pad"/>
-                                  <body name="right_silicone_pad">
-                                    <geom class="2f85/visual" mesh="silicone_pad" material="black"/>
-                                  </body>
-                                </body>
-                              </body>
+                          </body>
+                          <body name="left_2_link" pos="0 -0.016 0.107" quat="0.7071054825112363 0.7071080798594735 0.0 0.0">
+                            <inertial pos="5.08224485200288E-06 0.0327050710040551 -0.00276963392800038" quat="1.0 0.0 0.0 0.0"
+                              mass="0.0188752657753052"
+                              diaginertia="3.4145090175335e-06 2.86837057727488e-07 3.39111483394506e-06"/>
+                            <joint name="left_2_Joint" type="hinge" range="0 1" axis="1 0 0"/>
+                            <geom type="mesh" mesh="link_2_0" material="silver" class="changingtek/visual"/>
+                            <geom type="mesh" mesh="link_2_1" material="black_metal" class="changingtek/visual"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_0"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_1"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_2"/>
+                          </body>
+                          <body name="right_2_link" pos="0 0.016 0.107"
+                            quat="-2.5973434669646147e-06 -2.597353007557415e-06 0.7071080798547033 0.707105482506466">
+                            <inertial pos="1.94651792710713E-17 0.0327174794493866 -0.00277053098700989" quat="1.0 0.0 0.0 0.0"
+                              mass="0.0188856364479881"
+                              diaginertia="3.41458781978465e-06 2.86883124998043e-07 3.39114800103702e-06"/>
+                            <joint name="right_2_Joint" type="hinge" range="0 1" axis="1 0 0"/>
+                            <geom type="mesh" mesh="link_2_0" material="silver" class="changingtek/visual"/>
+                            <geom type="mesh" mesh="link_2_1" material="black_metal" class="changingtek/visual"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_0"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_1"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_2_collision_2"/>
+                          </body>
+                          <body name="right_1_link" pos="0 0.030141 0.090147"
+                            quat="-2.5973434669646147e-06 -2.597353007557415e-06 0.7071080798547033 0.707105482506466">
+                            <inertial pos="-5.25233292439781E-19 0.0252734640095115 -0.00214040614650291" quat="1.0 0.0 0.0 0.0"
+                              mass="0.0129014357535444"
+                              diaginertia="3.35976482443235e-06 1.65185846940368e-07 3.25394125032869e-06"/>
+                            <joint name="right_1_Joint" type="hinge" range="0 1" axis="1 0 0"/>
+                            <geom type="mesh" mesh="link_1" material="black_metal" class="changingtek/visual"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_0"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_1"/>
+                            <geom type="mesh" class="changingtek/collision" mesh="link_1_collision_2"/>
+                            <body name="right_in_link" pos="0 0.023914 -0.0020253" quat="1.0 0.0 0.0 0.0">
+                              <inertial pos="-1.7568261982498E-11 -0.0108820145632292 -0.00405362317350229" quat="1.0 0.0 0.0 0.0"
+                                mass="0.0134557296415635"
+                                diaginertia="1.43307384392376e-06 3.88838933230828e-07 1.33747540965672e-06"/>
+                              <joint name="right_in_Joint" type="hinge" range="0 1" axis="-1 0 0"/>
+                              <geom type="mesh" mesh="in_link" material="black_metal" class="changingtek/visual"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_0"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_1"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="in_link_collision_2"/>
                             </body>
-                            <body name="left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
-                              <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0"
-                                diaginertia="1.72352e-06 1.60906e-06 3.22006e-07"/>
-                              <joint name="left_driver_joint" class="driver"/>
-                              <geom class="2f85/visual" mesh="driver" material="gray"/>
-                              <geom class="2f85/collision" mesh="driver"/>
-                              <body name="left_coupler" pos="0 0.0315 -0.0041">
-                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175"
-                                  quat="0.705636 -0.0455904 0.0455904 0.705636"
-                                  diaginertia="4.16206e-06 3.52216e-06 8.88131e-07"/>
-                                <joint name="left_coupler_joint" class="coupler"/>
-                                <geom class="2f85/visual" mesh="coupler" material="black"/>
-                                <geom class="2f85/collision" mesh="coupler"/>
-                              </body>
-                            </body>
-                            <body name="left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
-                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658"
-                                quat="0.663403 -0.244737 0.244737 0.663403"
-                                diaginertia="8.96853e-06 6.71733e-06 2.63931e-06"/>
-                              <joint name="left_spring_link_joint" class="spring_link"/>
-                              <geom class="2f85/visual" mesh="spring_link" material="black"/>
-                              <geom class="2f85/collision" mesh="spring_link"/>
-                              <body name="left_follower" pos="0 0.055 0.0375">
-                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0"
-                                  diaginertia="2.67415e-06 2.4559e-06 6.02031e-07"/>
-                                <joint name="left_follower_joint" class="follower"/>
-                                <geom class="2f85/visual" mesh="follower" material="black"/>
-                                <geom class="2f85/collision" mesh="follower"/>
-                                <body name="left_pad" pos="0 -0.0189 0.01352">
-                                  <geom class="pad_box1" name="left_pad1"/>
-                                  <geom class="pad_box2" name="left_pad2"/>
-                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1"
-                                    diaginertia="4.73958e-07 3.64583e-07 1.23958e-07"/>
-                                  <geom class="2f85/visual" mesh="pad"/>
-                                  <body name="left_silicone_pad">
-                                    <geom class="2f85/visual" mesh="silicone_pad" material="black"/>
-                                  </body>
-                                </body>
+                            <body name="right_up_link" pos="0 0.054804 -0.0046413" quat="1.0 0.0 0.0 0.0">
+                              <inertial pos="8.69814518862609E-11 0.0124078988097266 -0.00725256147435587" quat="1.0 0.0 0.0 0.0"
+                                mass="0.014692561982481"
+                                diaginertia="2.35283034039115e-06 5.89429454773258e-07 2.07228020362137e-06"/>
+                              <joint name="right_up_Joint" type="hinge" range="0 1" axis="-1 0 0"/>
+                              <geom type="mesh" mesh="up_link_0" material="silver" class="changingtek/visual"/>
+                              <geom type="mesh" mesh="up_link_1" material="black_metal" class="changingtek/visual"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_0"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_1"/>
+                              <geom type="mesh" class="changingtek/collision" mesh="up_link_collision_2"/>
+                              <body name="right_Pad_link" pos="0 0.04125 -0.02425" quat="1.0 0.0 0.0 0.0">
+                                <inertial pos="-3.83777500494227E-08 0.0030313527610159 0.00283369703564792" quat="1.0 0.0 0.0 0.0"
+                                  mass="0.0366342959191441"
+                                  diaginertia="4.71366196540664e-06 1.81627212869223e-06 6.36897182878164e-06"/>
+                                <!-- <geom type="mesh" mesh="pad_link" material="black_rubber" class="changingtek/visual"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_0"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_1"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_2"/> -->
+                                <geom type="mesh" mesh="pad_link" material="black_rubber" class="changingtek/visual"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_0" friction="4.0 0.5 0.5"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_1" friction="4.0 0.5 0.5"/>
+                                <geom type="mesh" class="changingtek/collision" mesh="pad_link_collision_2" friction="4.0 0.5 0.5"/>
+
                               </body>
                             </body>
                           </body>
@@ -331,25 +369,32 @@
     </worldbody>
 
     <contact>
-      <exclude body1="base" body2="left_driver"/>
-      <exclude body1="base" body2="right_driver"/>
-      <exclude body1="base" body2="left_spring_link"/>
-      <exclude body1="base" body2="right_spring_link"/>
-      <exclude body1="right_coupler" body2="right_follower"/>
-      <exclude body1="left_coupler" body2="left_follower"/>
+      <exclude body1="gripper_base" body2="left_1_link"/>
+      <exclude body1="left_1_link" body2="left_in_link"/>
+      <exclude body1="left_1_link" body2="left_up_link"/>
+      <exclude body1="left_up_link" body2="left_Pad_link"/>
+      <exclude body1="gripper_base" body2="left_2_link"/>
+      <exclude body1="gripper_base" body2="right_2_link"/>
+      <exclude body1="gripper_base" body2="right_1_link"/>
+      <exclude body1="right_1_link" body2="right_in_link"/>
+      <exclude body1="right_1_link" body2="right_up_link"/>
+      <exclude body1="right_up_link" body2="right_Pad_link"/>
     </contact>
 
-    <tendon>
-      <fixed name="split">
-        <joint joint="right_driver_joint" coef="0.5"/>
-        <joint joint="left_driver_joint" coef="0.5"/>
-      </fixed>
-    </tendon>
-
     <equality>
-      <connect anchor="0 0 0" body1="right_follower" body2="right_coupler" solimp="0.95 0.99 0.001" solref="0.005 1"/>
-      <connect anchor="0 0 0" body1="left_follower" body2="left_coupler" solimp="0.95 0.99 0.001" solref="0.005 1"/>
-      <joint joint1="right_driver_joint" joint2="left_driver_joint" polycoef="0 1 0 0 0" solimp="0.95 0.99 0.001"
+      <joint joint1="gripper_joint" joint2="left_in_Joint" polycoef="0.0 10.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="left_up_Joint" polycoef="0.0 1.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="left_2_Joint" polycoef="0.0 1.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="right_2_Joint" polycoef="0.0 1.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="right_1_Joint" polycoef="0.0 1.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="right_in_Joint" polycoef="0.0 10.0 0 0 0" solimp="0.95 0.99 0.001"
+        solref="0.005 1"/>
+      <joint joint1="gripper_joint" joint2="right_up_Joint" polycoef="0.0 1.0 0 0 0" solimp="0.95 0.99 0.001"
         solref="0.005 1"/>
     </equality>
 
@@ -361,8 +406,7 @@
       <motor class="panda" name="actuator5" joint="joint5" ctrlrange="-12 12"/>
       <motor class="panda" name="actuator6" joint="joint6" ctrlrange="-12 12"/>
       <motor class="panda" name="actuator7" joint="joint7" ctrlrange="-12 12"/>
-      <general class="2f85" name="fingers_actuator" tendon="split" forcerange="-5 5" ctrlrange="0 255"
-        gainprm="0.3137255 0 0" biasprm="0 -100 -10"/>
+      <position name="gripper_actuator" ctrllimited="true" kp="20" kv="0.01" ctrlrange="0 1.0" joint="gripper_joint"/>
     </actuator>
 
     <sensor>
@@ -392,9 +436,9 @@
 
       <force name="panda/wrist_force" site="attachment_site"/>
 
-      <framepos name="2f85/pinch_pos" objtype="site" objname="pinch"/>
-      <framequat name="2f85/pinch_quat" objtype="site" objname="pinch"/>
-      <framelinvel name="2f85/pinch_vel" objtype="site" objname="pinch"/>
-      <frameangvel name="2f85/pinch_angvel" objtype="site" objname="pinch"/>
+      <framepos name="changingtek/pinch_pos" objtype="site" objname="pinch"/>
+      <framequat name="changingtek/pinch_quat" objtype="site" objname="pinch"/>
+      <framelinvel name="changingtek/pinch_vel" objtype="site" objname="pinch"/>
+      <frameangvel name="changingtek/pinch_angvel" objtype="site" objname="pinch"/>
     </sensor>
   </mujoco>

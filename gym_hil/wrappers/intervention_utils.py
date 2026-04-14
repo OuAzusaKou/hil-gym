@@ -15,6 +15,7 @@
 # limitations under the License.
 
 import json
+import os
 from pathlib import Path
 
 
@@ -218,7 +219,7 @@ class KeyboardController(InputController):
             self.listener.stop()
 
     def get_deltas(self):
-        """Get the current movement deltas from keyboard state."""
+        """Get current movement deltas as 6D (xyz + rpy), with zero rotation."""
         delta_x = delta_y = delta_z = 0.0
 
         if self.key_states["forward_x"]:
@@ -234,7 +235,7 @@ class KeyboardController(InputController):
         if self.key_states["backward_z"]:
             delta_z -= self.z_step_size
 
-        return delta_x, delta_y, delta_z
+        return delta_x, delta_y, delta_z, 0.0, 0.0, 0.0
 
     def should_save(self):
         """Return True if Enter was pressed (save episode)."""
@@ -262,6 +263,8 @@ class GamepadController(InputController):
         self.config_path = config_path
         self.controller_config = None
         self.high_speed_mode = True  # True=高速模式（默认）, False=低速模式（1/5速度）
+        self.debug_gamepad = os.getenv("GYM_HIL_GAMEPAD_DEBUG", "0").lower() in {"1", "true", "yes", "on"}
+
 
     def start(self):
         """Initialize pygame and the gamepad."""
@@ -281,6 +284,8 @@ class GamepadController(InputController):
         num_axes = self.joystick.get_numaxes()
         num_hats = self.joystick.get_numhats()
         print(f"Initialized gamepad: {joystick_name} (Axes: {num_axes}, Hats: {num_hats})")
+        if self.debug_gamepad:
+            print("Gamepad debug: ON (GYM_HIL_GAMEPAD_DEBUG)")
         
         # Load controller configuration based on joystick name
         self.controller_config = load_controller_config(joystick_name, self.config_path)
@@ -305,14 +310,14 @@ class GamepadController(InputController):
         print("Gamepad controls:")
         print(f"  {buttons.get('lb', 'LB')} button: Toggle speed mode (High/Low)")
         print(f"  {buttons.get('rb', 'RB')} button: Intervention")
-        print("  Left analog stick: Move in X-Y plane")
+        print("  Left analog stick:")
+        print("  - Horizontal: Yaw rotation (rz)")
         if self.enable_rotation:
-            print("  Right analog stick: Control Z axis and Yaw rotation")
+            print("  Right analog stick:")
             print("  - Vertical: Z axis movement")
-            print("  - Horizontal: Yaw rotation (rz)")
             print("  D-Pad:")
-            print("  - Left/Right: Pitch rotation (ry)")
-            print("  - Up/Down: Roll rotation (rx)")
+            print("  - Left/Right: Move in Y axis")
+            print("  - Up/Down: Move in X axis")
         else:
             print("  Right analog stick (vertical): Move in Z axis")
         
@@ -368,6 +373,15 @@ class GamepadController(InputController):
         rt_button = buttons.get("rt", 7) if rt_axis is None else None
 
         for event in pygame.event.get():
+            if self.debug_gamepad and event.type == pygame.JOYAXISMOTION:
+                print(f"[gamepad-debug] axis[{event.axis}]={event.value:.3f}")
+            elif self.debug_gamepad and event.type == pygame.JOYHATMOTION:
+                print(f"[gamepad-debug] hat[{event.hat}]={event.value}")
+            elif self.debug_gamepad and event.type == pygame.JOYBUTTONDOWN:
+                print(f"[gamepad-debug] button[{event.button}]=down")
+            elif self.debug_gamepad and event.type == pygame.JOYBUTTONUP:
+                print(f"[gamepad-debug] button[{event.button}]=up")
+
             if event.type == pygame.JOYBUTTONDOWN:
                 if event.button == y_button:
                     self.episode_end_status = "success"
@@ -380,6 +394,10 @@ class GamepadController(InputController):
                     self.high_speed_mode = not self.high_speed_mode
                     mode_str = "HIGH" if self.high_speed_mode else "LOW"
                     print(f"Speed mode switched to: {mode_str} ({'100%' if self.high_speed_mode else '20%'})")
+                elif event.button == rb_button:
+                    # Toggle intervention mode (same behavior as keyboard Space key)
+                    self.intervention_flag = not self.intervention_flag
+                    print(f"Intervention mode: {'ON' if self.intervention_flag else 'OFF'}")
                 # RT as button (only if not configured as axis)
                 elif rt_button is not None and event.button == rt_button:
                     self.open_gripper_command = True
@@ -410,12 +428,6 @@ class GamepadController(InputController):
             # Convert to 0-1 range: (value + 1) / 2, then check threshold
             self.open_gripper_command = ((rt_value + 1) / 2.0) > self.trigger_threshold
 
-        # Check for RB button for intervention flag
-        if self.joystick.get_button(rb_button):
-            self.intervention_flag = True
-        else:
-            self.intervention_flag = False
-
     def get_deltas(self):
         """Get the current movement deltas from gamepad state."""
         import pygame
@@ -428,20 +440,20 @@ class GamepadController(InputController):
             # Get axis indices from config (with defaults if not found)
             left_x_axis = axes.get("left_x", 0)
             left_y_axis = axes.get("left_y", 1)
-            right_x_axis = axes.get("right_x", 3)  # For yaw rotation
+            right_x_axis = axes.get("right_x", 3)
             right_y_axis = axes.get("right_y", 4)  # For Z movement
 
             # Get axis inversion settings (with defaults if not found)
             invert_left_x = axis_inversion.get("left_x", False)
             invert_left_y = axis_inversion.get("left_y", True)
-            invert_right_x = axis_inversion.get("right_x", True)  # For yaw
+            invert_right_x = axis_inversion.get("right_x", True)
             invert_right_y = axis_inversion.get("right_y", True)
             
             # D-pad inversion settings (for get_hat values)
             invert_dpad_x = axis_inversion.get("dpad_x", False)
             invert_dpad_y = axis_inversion.get("dpad_y", False)
 
-            # Read joystick axes for translation
+            # Read planar translation from mapped axes (F710 in your setup: axis[0]/axis[1])
             x_input = self.joystick.get_axis(left_x_axis)  # Left/Right -> Y axis
             y_input = self.joystick.get_axis(left_y_axis)  # Up/Down -> X axis
             z_input = self.joystick.get_axis(right_y_axis)  # Z axis
@@ -466,27 +478,17 @@ class GamepadController(InputController):
             
             # Calculate rotation deltas if enabled
             if self.enable_rotation:
-                # Read rotation axes - right stick X controls Yaw (rz)
-                yaw_input = self.joystick.get_axis(right_x_axis)
-                
-                # Read dpad for pitch and roll (dpad uses get_hat, not get_axis)
-                # hat[0] is x-axis (-1, 0, 1), hat[1] is y-axis (-1, 0, 1)
-                dpad_x, dpad_y = self.joystick.get_hat(0)  # Get the hat value for hat 0 (the dpad)
-                
-                # Convert dpad to input (already in range -1, 0, 1)
-                roll_input = float(dpad_y)  # dpad_y -> roll (rx) - up/down on dpad
-                pitch_input = float(dpad_x)  # dpad_x -> pitch (ry) - left/right on dpad
+                # Use hat X for yaw (F710 in current mode reports your left stick horizontal as hat[0].x)
+                yaw_input = float(self.joystick.get_hat(0)[0])
+                roll_input = 0.0
+                pitch_input = 0.0
                 
                 # Apply deadzone for analog stick (dpad doesn't need deadzone as it's digital)
                 yaw_input = 0 if abs(yaw_input) < self.deadzone else yaw_input
                 
                 # Apply inversion
-                if invert_right_x:
-                    yaw_input = -yaw_input
                 if invert_dpad_x:
-                    pitch_input = -pitch_input
-                if invert_dpad_y:
-                    roll_input = -roll_input
+                    yaw_input = -yaw_input
                 
                 # Calculate rotation deltas
                 delta_rx = roll_input  # Roll

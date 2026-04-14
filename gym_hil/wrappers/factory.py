@@ -8,6 +8,7 @@ from gym_hil.envs.panda_arrange_boxes_gym_env import PandaArrangeBoxesGymEnv
 from gym_hil.envs.panda_pick_gym_env import PandaPickCubeGymEnv
 from gym_hil.envs.real_cr5_env import RealCR5PickCubeGymEnv
 from gym_hil.envs.cr5_task_env import CR5TaskGymEnv
+from gym_hil.envs.peg_insertion_env import PegInsertionEnv
 
 from gym_hil.wrappers.hil_wrappers import (
     DEFAULT_EE_STEP_SIZE,
@@ -28,6 +29,7 @@ class EEActionStepSize(TypedDict):
 def wrap_env(
     env: gym.Env,
     ee_step_size: EEActionStepSize | None = None,
+    ee_rotation_step_size: float = 0.1,
     use_viewer: bool = False,
     use_gamepad: bool = False,
     use_gripper: bool = True,
@@ -42,6 +44,7 @@ def wrap_env(
     Args:
         env: The base environment to wrap
         ee_step_size: Step size for movement in meters
+        ee_rotation_step_size: Step size for rotation in radians
         use_viewer: Whether to add a passive viewer
         use_gamepad: Whether to use gamepad instead of keyboard controls
         use_gripper: Whether to enable gripper control
@@ -60,7 +63,12 @@ def wrap_env(
 
     if not ee_step_size:
         ee_step_size = DEFAULT_EE_STEP_SIZE
-    env = EEActionWrapper(env, ee_action_step_size=ee_step_size, use_gripper=True)
+    env = EEActionWrapper(
+        env,
+        ee_action_step_size=ee_step_size,
+        use_gripper=True,
+        rotation_step_size=ee_rotation_step_size,
+    )
 
     # Apply control wrappers last
     env = InputsControlWrapper(
@@ -87,6 +95,7 @@ def wrap_env(
 def make_env(
     env_id: str,
     ee_step_size: EEActionStepSize | None = None,
+    ee_rotation_step_size: float = 0.1,
     use_viewer: bool = False,
     use_gamepad: bool = False,
     use_gripper: bool = True,
@@ -102,6 +111,7 @@ def make_env(
     Args:
         env_id: The ID of the base environment to create
         ee_step_size: Step size for movement in meters
+        ee_rotation_step_size: Step size for rotation in radians
         use_viewer: Whether to add a passive viewer
         use_gamepad: Whether to use gamepad instead of keyboard controls
         use_gripper: Whether to enable gripper control
@@ -124,12 +134,15 @@ def make_env(
         env = RealCR5PickCubeGymEnv(**kwargs)
     elif env_id =='gym_hil/CR5Task-v0':
         env = CR5TaskGymEnv(**kwargs)
+    elif env_id == "gym_hil/PegInsertionBase-v0":
+        env = PegInsertionEnv(**kwargs)
     else:
         raise ValueError(f"Environment ID {env_id} not supported")
 
     return wrap_env(
         env,
         ee_step_size=ee_step_size,
+        ee_rotation_step_size=ee_rotation_step_size,
         use_viewer=use_viewer,
         use_gamepad=use_gamepad,
         use_gripper=use_gripper,
